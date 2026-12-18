@@ -6,13 +6,16 @@ each with its own rate limits, and survives throttling.
 zero dependencies. node 22+.
 
 > the problem
-  free and shared rpc endpoints throttle per endpoint and often
-  per method. one url hits the limit; naive retries make it worse;
-  some endpoints return incomplete data for certain methods.
+  free and shared rpc endpoints throttle per endpoint and
+  often per method. one url hits the limit; naive retries make
+  it worse; some endpoints return incomplete data for certain
+  methods.
 
 > what it does
-  - lanes: any number of endpoints, picked by who can serve soonest
-  - token bucket per lane and per method class (heavy vs cheap calls)
+  - lanes: any number of endpoints, picked by who can serve
+    soonest
+  - token bucket per lane and per method class (heavy vs cheap
+    calls)
   - 429, 5xx and "too many requests" errors: cool the lane,
     honour retry-after, retry on another lane
   - malformed request errors fail fast, never retried
@@ -51,12 +54,14 @@ console.log(rpc.stats);
 
 ```text
 > options
-  lanes                         urls, or { url, rps, classes, methods }
+  lanes                         urls, or { url, rps, classes,
+                                methods }
   rps               5           default rate per lane
   classOf           {}          method to class map
   classRps          {}          class to rate map
   maxAttempts       5           attempts before giving up
-  baseBackoffMs     500         backoff start when no retry-after
+  baseBackoffMs     500         backoff start when no
+                                retry-after
   maxBackoffMs      30000       backoff ceiling
   timeoutMs         15000       per request timeout
   fetch, now, sleep globals     injectable for tests
@@ -66,14 +71,16 @@ console.log(rpc.stats);
   RpcError { code, status, lane, method }
 
 > design notes
-  - throughput is the sum of the lanes. calls go to the lane whose
-    bucket frees up first, so two endpoints at 4 rps act like one at 8.
-  - throttling is not failure. a 429 cools only that lane for the
-    retry-after window; the request moves on at once.
-  - some errors must not be retried. a malformed request fails the
-    same way everywhere; retrying it only burns quota.
-  - not every endpoint is complete. some answer index queries with
-    partial results. "methods" keeps a lane to calls it answers well.
+  - throughput is the sum of the lanes. calls go to the lane
+    whose bucket frees up first, so two endpoints at 4 rps act
+    like one at 8.
+  - throttling is not failure. a 429 cools only that lane for
+    the retry-after window; the request moves on at once.
+  - some errors must not be retried. a malformed request fails
+    the same way everywhere; retrying it only burns quota.
+  - not every endpoint is complete. some answer index queries
+    with partial results. "methods" keeps a lane to calls it
+    answers well.
 
 mit license
 ```
