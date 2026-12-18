@@ -133,3 +133,21 @@ test("parseRetryAfter handles seconds, dates and junk", () => {
 test("rejects an empty lane list", () => {
   assert.throws(() => createClient({ lanes: [] }), TypeError);
 });
+
+test("a 4xx other than 429 fails fast without retrying", async () => {
+  const { fetch, calls } = scripted({ "https://a": [{ status: 403, json: {} }], "https://b": [{ json: { result: 1 } }] });
+  const c = createClient({ lanes: ["https://a", "https://b"], fetch, ...fakeTime() });
+  await assert.rejects(c.call("getHeight"), (err) => err instanceof RpcError && err.status === 403 && err.lane === "a");
+  assert.equal(calls.length, 1);
+  assert.equal(c.stats.failed, 1);
+});
+
+test("an application error from the server is returned, not retried", async () => {
+  const { fetch, calls } = scripted({
+    "https://a": [{ json: { error: { code: -32000, message: "block not available" } } }],
+    "https://b": [{ json: { result: 1 } }],
+  });
+  const c = createClient({ lanes: ["https://a", "https://b"], fetch, ...fakeTime() });
+  await assert.rejects(c.call("getBlock", [1]), (err) => err.code === -32000 && err.message === "block not available");
+  assert.equal(calls.length, 1);
+});
