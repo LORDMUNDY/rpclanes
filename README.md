@@ -1,5 +1,3 @@
-<p><a href="https://github.com/LORDMUNDY/rpclanes/actions/workflows/ci.yml"><img src="https://github.com/LORDMUNDY/rpclanes/actions/workflows/ci.yml/badge.svg" alt="ci"></a> <a href="https://github.com/LORDMUNDY/rpclanes/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-mit-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="license: mit"></a> <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D22-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=nodedotjs&logoColor=00e5ff" alt="node: >=22"></a> <a href="https://github.com/LORDMUNDY/rpclanes/blob/main/package.json"><img src="https://img.shields.io/badge/dependencies-0-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="dependencies: 0"></a> <a href="https://github.com/LORDMUNDY/rpclanes/tree/main/test"><img src="https://img.shields.io/badge/tests-11%20passing-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="tests: 11 passing"></a> <a href="https://github.com/LORDMUNDY"><img src="https://img.shields.io/badge/built%20by-lordmundy-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=github&logoColor=00e5ff" alt="built by: lordmundy"></a></p>
-
 ```text
 rpclanes
 
@@ -79,3 +77,7 @@ console.log(rpc.stats);
 
 built by lordmundy · mit license
 ```
+
+<p><a href="https://github.com/LORDMUNDY/rpclanes/actions/workflows/ci.yml"><img src="https://github.com/LORDMUNDY/rpclanes/actions/workflows/ci.yml/badge.svg" alt="ci"></a> <a href="https://github.com/LORDMUNDY/rpclanes/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-mit-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="license: mit"></a> <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D22-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=nodedotjs&logoColor=00e5ff" alt="node: >=22"></a> <a href="https://github.com/LORDMUNDY/rpclanes/blob/main/package.json"><img src="https://img.shields.io/badge/dependencies-0-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="dependencies: 0"></a> <a href="https://github.com/LORDMUNDY/rpclanes/tree/main/test"><img src="https://img.shields.io/badge/tests-11%20passing-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="tests: 11 passing"></a> <a href="https://github.com/LORDMUNDY"><img src="https://img.shields.io/badge/built%20by-lordmundy-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=github&logoColor=00e5ff" alt="built by: lordmundy"></a></p>
+
+<p><a href="https://github.com/LORDMUNDY"><img src="https://avatars.githubusercontent.com/u/370743645?v=4&s=60" width="28" height="28" alt="lordmundy" align="middle"></a>&nbsp;<code>built by lordmundy</code></p>
