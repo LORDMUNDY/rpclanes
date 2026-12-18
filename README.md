@@ -26,7 +26,11 @@ zero dependencies. node 22+.
   npm install github:LORDMUNDY/rpclanes
 
 > test
-  npm test        11 tests, node:test, no dependencies
+  npm test            13 tests, node:test, no dependencies
+  npm run coverage    100% of lines, 95% gate in ci
+
+> types
+  typescript types included: src/index.d.ts
 ```
 
 
@@ -85,6 +89,28 @@ console.log(rpc.stats);
 mit license
 ```
 
-<p><a href="https://github.com/LORDMUNDY/rpclanes/actions/workflows/ci.yml"><img src="https://github.com/LORDMUNDY/rpclanes/actions/workflows/ci.yml/badge.svg" alt="ci"></a> <a href="https://github.com/LORDMUNDY/rpclanes/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-mit-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="license: mit"></a> <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D22-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=nodedotjs&logoColor=00e5ff" alt="node: >=22"></a> <a href="https://github.com/LORDMUNDY/rpclanes/blob/main/package.json"><img src="https://img.shields.io/badge/dependencies-0-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="dependencies: 0"></a> <a href="https://github.com/LORDMUNDY/rpclanes/tree/main/test"><img src="https://img.shields.io/badge/tests-11%20passing-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="tests: 11 passing"></a></p>
+```text
+> examples
+  npm run example     offline: one lane throttles, calls move
+  npm run live -- <method> <urls>
+                      real endpoints, see examples/live.js
+
+> benchmark
+  npm run bench       fake endpoint, 120 calls, 20 rps a lane
+
+  lanes  seconds  calls/s
+      1     5.95     20.2
+      2     2.95     40.6
+      3     1.95     61.5
+
+  throughput grows with each lane; each lane keeps its limit.
+
+> files
+  src/index.js        the client, about 220 lines
+  src/index.d.ts      typescript types
+  test/               13 tests plus a type check
+```
+
+<p><a href="https://github.com/LORDMUNDY/rpclanes/actions/workflows/ci.yml"><img src="https://github.com/LORDMUNDY/rpclanes/actions/workflows/ci.yml/badge.svg" alt="ci"></a> <a href="https://github.com/LORDMUNDY/rpclanes/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-mit-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="license: mit"></a> <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D22-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=nodedotjs&logoColor=00e5ff" alt="node: >=22"></a> <a href="https://github.com/LORDMUNDY/rpclanes/blob/main/package.json"><img src="https://img.shields.io/badge/dependencies-0-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="dependencies: 0"></a> <a href="https://github.com/LORDMUNDY/rpclanes/tree/main/test"><img src="https://img.shields.io/badge/tests-13%20passing-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="tests: 13 passing"></a> <a href="https://github.com/LORDMUNDY/rpclanes/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="coverage: 100%"></a> <a href="https://github.com/LORDMUNDY/rpclanes/blob/main/src/index.d.ts"><img src="https://img.shields.io/badge/types-included-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=typescript&logoColor=00e5ff" alt="types: included"></a> <a href="https://github.com/LORDMUNDY/rpclanes/actions/workflows/codeql.yml"><img src="https://github.com/LORDMUNDY/rpclanes/actions/workflows/codeql.yml/badge.svg" alt="codeql"></a> <a href="https://github.com/LORDMUNDY/rpclanes/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="release: v1.1.0"></a></p>
 
 <p><a href="https://github.com/LORDMUNDY"><img src="https://avatars.githubusercontent.com/u/370743645?v=4&s=40" width="20" height="20" alt="LORDMUNDY"></a><a href="https://github.com/LORDMUNDY"><img src="https://img.shields.io/badge/built%20by-LORDMUNDY-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" height="20" alt="built by LORDMUNDY"></a></p>
