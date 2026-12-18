@@ -1,15 +1,49 @@
 {
   "name": "rpclanes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "JSON-RPC client that spreads calls across endpoints with per method rate limits and throttle aware retries. Zero dependencies.",
   "type": "module",
   "main": "src/index.js",
-  "exports": "./src/index.js",
-  "files": ["src"],
-  "scripts": { "test": "node --test test/*.test.js" },
-  "engines": { "node": ">=22" },
-  "keywords": ["json-rpc", "rate-limit", "token-bucket", "retry"],
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=95 test/*.test.js",
+    "example": "node examples/simulated.js",
+    "bench": "node bench/throughput.js",
+    "live": "node examples/live.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "json-rpc",
+    "rpc",
+    "rate-limit",
+    "rate-limiter",
+    "token-bucket",
+    "throttling",
+    "retry",
+    "backoff",
+    "zero-dependency"
+  ],
   "author": "LORD MUNDY (https://github.com/LORDMUNDY)",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/LORDMUNDY/rpclanes" }
+  "homepage": "https://github.com/LORDMUNDY/rpclanes#readme",
+  "bugs": {
+    "url": "https://github.com/LORDMUNDY/rpclanes/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LORDMUNDY/rpclanes"
+  }
 }
